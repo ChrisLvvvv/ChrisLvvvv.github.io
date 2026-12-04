@@ -21,7 +21,11 @@
           {% if selected_project.work_excerpt or selected_project.excerpt %}<p>{% if selected_project.venue %}{{ selected_project.venue }}<br>{% endif %}{{ selected_project.work_excerpt | default: selected_project.excerpt }}</p>{% endif %}
           {% include project-github.html project=selected_project %}
         </div>
-        {% if selected_project.url %}
+        {% if selected_project.summary_figure %}
+        <div class="work-row__visual">
+          {% include {{ selected_project.summary_figure }} compact=true %}
+        </div>
+        {% elsif selected_project.url %}
         <a class="work-row__visual" href="{{ selected_project.url | relative_url }}" tabindex="-1" aria-hidden="true">
           {% if selected_project.cover_image %}
           <figure class="work-row__image">

@@ -1,0 +1,39 @@
+revision: 7708eabdbad1f154125c7d1d0492b3f3f17e7178
+ci_run: 47273293237
+
+random_suite:
+  programs: "1,000"
+  instructions: "8,029"
+  baseline: { cycles: 21489, display_cycles: "21,489", ipc: "0.374" }
+  optimized: { cycles: 18309, display_cycles: "18,309", ipc: "0.439" }
+  cycles_saved: "3,180"
+  cycle_reduction: "14.8%"
+  ipc_improvement: "17.4%"
+
+shapley:
+  total_cycles: 3180
+  contributions:
+    - { label: Early store issue, cycles: "1429.0", style: early }
+    - { label: Pipelined MUL, cycles: "1417.5", style: mul }
+    - { label: Fast store ready, cycles: "333.5", style: fast }
+
+microbenchmarks:
+  - { label: Independent MUL, baseline: 99, comparison: 24 }
+  - { label: Dependent ADD chain, baseline: 82, comparison: 82 }
+  - { label: Store-blocked workload, baseline: 49, comparison: 28 }
+  - { label: CDB pressure, baseline: 28, comparison: 23 }
+  - { label: Mixed workload, baseline: 47, comparison: 40 }
+
+bottlenecks:
+  - label: LSQ-full stalls
+    config: Early store issue only (100)
+    baseline: 546
+    comparison: 173
+  - label: ROB-full stalls
+    config: Pipelined MUL only (001)
+    baseline: 3129
+    comparison: 2707
+  - label: CDB contention
+    config: All three optimizations (111)
+    baseline: 394
+    comparison: 573

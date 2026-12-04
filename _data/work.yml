@@ -3,8 +3,8 @@ selected:
   - upenn-ra
   - huichuang-medical-equipment
   - sram-4bit-mac-accelerator
+  - two-wide-out-of-order-execution-core
 
-# All three selections now resolve to real portfolio documents.
 placeholders: []
 
 # CV-backed records use period/display_year and a month or term sort_key.

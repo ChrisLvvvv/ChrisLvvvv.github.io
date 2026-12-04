@@ -1,0 +1,17 @@
+{% assign shapley = site.data.ooo_core.shapley %}
+<figure class="core-attribution">
+  <figcaption>Shapley attribution of {{ site.data.ooo_core.random_suite.cycles_saved }} simulated cycles saved</figcaption>
+  <div class="core-attribution__bar" aria-hidden="true">
+    {% for option in shapley.contributions %}
+    <span class="core-share--{{ option.style }}" style="flex-basis: {{ option.cycles | times: 100.0 | divided_by: shapley.total_cycles }}%"></span>
+    {% endfor %}
+  </div>
+  <dl class="core-attribution__key">
+    {% for option in shapley.contributions %}
+    <div>
+      <dt><span class="core-share--{{ option.style }}" aria-hidden="true"></span>{{ option.label }}</dt>
+      <dd>{{ option.cycles }} cycles</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</figure>

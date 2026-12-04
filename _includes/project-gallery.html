@@ -2,7 +2,9 @@
 {%- assign gallery_key = gallery_project.slug | default: gallery_project.key -%}
 {%- assign gallery_metadata = site.data.project_details[gallery_key] -%}
 {%- assign gallery_images = gallery_project.images | default: gallery_metadata.images -%}
-{% if gallery_images.size > 1 %}
+{% if gallery_project.summary_figure %}
+  {% include {{ gallery_project.summary_figure }} %}
+{% elsif gallery_images.size > 1 %}
 <div class="project-gallery" data-project-gallery role="region" aria-label="Images for {{ gallery_project.title | escape }}">
   {% for image in gallery_images %}
   <figure class="project-gallery__slide" data-project-slide{% unless forloop.first %} hidden{% endunless %}>

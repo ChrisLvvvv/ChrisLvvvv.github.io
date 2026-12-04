@@ -1,0 +1,22 @@
+<table class="core-comparison">
+  <caption>{{ include.caption }}</caption>
+  <thead>
+    <tr><th scope="col">{{ include.label }}</th><th scope="col">Baseline</th><th scope="col">{{ include.comparison }}</th></tr>
+  </thead>
+  <tbody>
+    {% for row in include.rows %}
+    {% assign scale = include.scale | default: row.baseline | at_least: row.comparison %}
+    <tr>
+      <th scope="row">{{ row.label }}{% if row.config %}<small>{{ row.config }}</small>{% endif %}</th>
+      <td>
+        {{ row.baseline }}
+        <div class="core-bar core-bar--baseline" style="--bar-width: {{ row.baseline | times: 100.0 | divided_by: scale }}%" aria-hidden="true"></div>
+      </td>
+      <td>
+        {{ row.comparison }}
+        <div class="core-bar core-bar--comparison" style="--bar-width: {{ row.comparison | times: 100.0 | divided_by: scale }}%" aria-hidden="true"></div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,104 @@
+<figure class="core-architecture">
+  <svg class="core-schematic" viewBox="0 0 420 638" role="img" aria-labelledby="core-schematic-title core-schematic-desc">
+    <title id="core-schematic-title">Two-wide execution core microarchitecture</title>
+    <desc id="core-schematic-desc">A preloaded 16-entry instruction queue supplies two decoders. Rename and dispatch use the register alias table, architectural register file, completed reorder-buffer values and current CDB result. Dispatch allocates the circular 8-entry reorder buffer and routes operations to the 4-entry ADD or MUL reservation station or the 4-entry FIFO load/store queue. Their functional units take 4, 6 and 2 cycles, respectively. The CDB grants one pending ADD, MUL or load result per cycle, oldest first, and broadcasts the tag and value to the reorder buffer, rename and dispatch, and all three issue queues. The LSU reads or writes 64-word data memory directly and sends a separate store-ready tag to the reorder buffer. Up to two ready instructions retire in order, updating architectural registers and clearing matching alias mappings.</desc>
+    <defs>
+      <marker id="core-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
+        <path d="M0 0 8 4 0 8Z" class="core-schematic__arrow" />
+      </marker>
+      <marker id="core-cdb-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
+        <path d="M0 0 8 4 0 8Z" class="core-schematic__cdb-arrow" />
+      </marker>
+      <marker id="core-store-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
+        <path d="M0 0 8 4 0 8Z" class="core-schematic__store-arrow" />
+      </marker>
+    </defs>
+
+    <g class="core-schematic__route">
+      <!-- Instruction delivery and the two dispatch lanes. -->
+      <path d="M210 66V78H154V94" />
+      <path d="M210 78H266V94" />
+      <path d="M154 134V166" />
+      <path d="M266 134V166" />
+      <!-- RAT lookup/update, architectural operands, ROB allocation and bypass. -->
+      <path d="M94 185H110" />
+      <path d="M110 205H94" />
+      <path d="M326 185H310" />
+      <path d="M190 226V262" />
+      <path d="M228 262V226" />
+      <!-- Dispatch, issue and pending value results. -->
+      <path d="M122 226V237H43V337H67V356" />
+      <path d="M67 337H210V356" />
+      <path d="M210 337H351V356" />
+      <path d="M67 407V442" />
+      <path d="M210 407V442" />
+      <path d="M351 407V442" />
+      <path d="M67 502V539H166V561" />
+      <path d="M210 502V561" />
+      <path d="M334 502V539H254V561" />
+      <!-- Two in-order retirement lanes, register writes and RAT clear. -->
+      <path d="M268 279H306" />
+      <path d="M268 289H306" />
+      <path d="M355 262V226" />
+      <path class="core-schematic__rat" d="M306 300H285V246H56V226" />
+      <!-- Load data returning from memory into the LSU. -->
+      <path d="M365 570V502" />
+    </g>
+    <g class="core-schematic__broadcast">
+      <path d="M133 590H8V149H120V166" />
+      <path d="M8 292H152" />
+      <path d="M8 423H42V407" />
+      <path d="M42 423H184V407" />
+      <path d="M184 423H324V407" />
+    </g>
+    <g class="core-schematic__store">
+      <path d="M386 502V570" />
+      <path d="M400 465H412V326H249V316" />
+    </g>
+    <text class="core-schematic__signal" x="363" y="527" text-anchor="end">LW</text>
+    <text class="core-schematic__signal core-schematic__signal--store" x="389" y="551">SW</text>
+
+    <g class="core-schematic__node" text-anchor="middle">
+      <rect x="112" y="16" width="196" height="50" />
+      <text x="210" y="37">Instruction queue<tspan x="210" dy="19">16 preloaded entries</tspan></text>
+      <rect x="105" y="94" width="98" height="40" />
+      <text x="154" y="119">Decoder 0</text>
+      <rect x="217" y="94" width="98" height="40" />
+      <text x="266" y="119">Decoder 1</text>
+      <rect x="110" y="166" width="200" height="60" />
+      <text x="210" y="191">Rename / dispatch<tspan x="210" dy="20">2-wide, in order</tspan></text>
+      <rect x="16" y="166" width="78" height="60" />
+      <text x="55" y="191">RAT<tspan x="55" dy="20">Tags</tspan></text>
+      <rect x="326" y="166" width="78" height="60" />
+      <text x="365" y="191">Register<tspan x="365" dy="20">file</tspan></text>
+      <rect x="152" y="262" width="116" height="54" />
+      <text x="210" y="285">ROB<tspan x="210" dy="19">8, circular</tspan></text>
+      <rect x="306" y="262" width="98" height="54" />
+      <text x="355" y="285">Retire<tspan x="355" dy="19">≤ 2/cycle</tspan></text>
+      <rect x="20" y="356" width="94" height="51" />
+      <text x="67" y="377">ADD RS<tspan x="67" dy="19">4 entries</tspan></text>
+      <rect x="159" y="356" width="102" height="51" />
+      <text x="210" y="377">MUL RS<tspan x="210" dy="19">4 entries</tspan></text>
+      <rect x="302" y="356" width="98" height="51" />
+      <text x="351" y="377">LSQ<tspan x="351" dy="19">4-entry FIFO</tspan></text>
+      <rect x="20" y="442" width="94" height="60" />
+      <text x="67" y="467">ADD<tspan x="67" dy="20">4 cycles</tspan></text>
+      <rect x="159" y="442" width="102" height="60" />
+      <text x="210" y="467">MUL<tspan x="210" dy="20">6 cycles</tspan></text>
+      <rect x="302" y="442" width="98" height="60" />
+      <text x="351" y="467">LSU<tspan x="351" dy="20">2 cycles</tspan></text>
+      <rect class="core-schematic__cdb" x="133" y="561" width="154" height="61" />
+      <text x="210" y="586">Single CDB<tspan x="210" dy="20">Oldest first</tspan></text>
+      <rect x="294" y="570" width="118" height="52" />
+      <text x="353" y="592">Data memory<tspan x="353" dy="19">64 words</tspan></text>
+    </g>
+  </svg>
+  <figcaption>
+    <ul class="core-schematic__key" aria-label="Diagram paths">
+      <li><span aria-hidden="true"></span>Issue, operands and retirement</li>
+      <li class="core-schematic__key-cdb"><span aria-hidden="true"></span>CDB writeback and wakeup</li>
+      <li class="core-schematic__key-store"><span aria-hidden="true"></span>Store write and ROB-ready signal</li>
+    </ul>
+    <p>The CDB carries one tagged ADD, MUL or load result per cycle. A store writes the LSU’s data memory and signals ROB readiness over a dedicated tag path.</p>
+  </figcaption>
+</figure>

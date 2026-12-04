@@ -1,0 +1,25 @@
+{% assign suite = site.data.ooo_core.random_suite %}
+<figure class="core-performance{% if include.compact %} core-performance--compact{% endif %}">
+  <figcaption class="core-performance__heading">
+    <strong>Cycle-level simulation</strong>
+    <span>{{ suite.programs }} random programs{% unless include.compact %} · {{ suite.instructions }} executed instructions{% endunless %}</span>
+  </figcaption>
+  <div class="core-performance__runs">
+    <div class="core-performance__run">
+      <p>Baseline{% unless include.compact %} <span>(000)</span>{% endunless %}</p>
+      <p><strong>{{ suite.baseline.display_cycles }}</strong> cycles <span>{{ suite.baseline.ipc }} IPC</span></p>
+      <div class="core-performance__track" aria-hidden="true"><div class="core-bar core-bar--baseline"></div></div>
+    </div>
+    <div class="core-performance__run">
+      <p>Optimized{% unless include.compact %} <span>(111)</span>{% endunless %}</p>
+      <p><strong>{{ suite.optimized.display_cycles }}</strong> cycles <span>{{ suite.optimized.ipc }} IPC</span></p>
+      <div class="core-performance__track" aria-hidden="true">
+        <div class="core-bar core-bar--comparison" style="--bar-width: {{ suite.optimized.cycles | times: 100.0 | divided_by: suite.baseline.cycles }}%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="core-performance__deltas">
+    <p><strong>{{ suite.cycle_reduction }}</strong> fewer cycles{% unless include.compact %}<small>{{ suite.cycles_saved }} cycles saved</small>{% endunless %}</p>
+    <p><strong>{{ suite.ipc_improvement }}</strong> higher aggregate IPC</p>
+  </div>
+</figure>

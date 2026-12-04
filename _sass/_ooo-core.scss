@@ -1,0 +1,193 @@
+/* Execution-core simulation figures and schematic. */
+.core-performance {
+  --core-baseline: #a9aab0;
+  --core-comparison: #a5d5c6;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: var(--paper);
+  background: #303236;
+  line-height: 1.45;
+}
+
+.core-performance--compact { padding: clamp(1rem, 2.2vw, 1.75rem); }
+.project-hero--with-summary-figure h1 { text-wrap: balance; }
+.project-hero--with-summary-figure .project-hero__visual { margin-bottom: 1.5rem; }
+
+.core-performance__heading {
+  display: grid;
+  gap: .28rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid #65686f;
+}
+
+.core-performance__heading > span,
+.core-performance__run p > span,
+.core-performance__deltas small { color: #d0d1d5; }
+
+.core-performance__heading > span { font-size: .875rem; }
+
+.core-performance__runs {
+  display: grid;
+  gap: .95rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.core-performance__run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .3rem .65rem;
+  font-size: .875rem;
+}
+
+.core-performance__run p,
+.core-performance__deltas p { margin: 0; }
+.core-performance__run p:first-child { font-weight: 700; }
+.core-performance__run p:last-of-type span { margin-left: .4rem; white-space: nowrap; }
+.core-performance__run p:last-of-type strong { font-family: var(--mono); }
+
+.core-performance__track {
+  flex-basis: 100%;
+  background: #484b50;
+}
+
+.core-bar {
+  width: var(--bar-width, 100%);
+  height: .38rem;
+}
+
+.core-bar--baseline { background: var(--core-baseline, #737680); }
+.core-bar--comparison { background: var(--core-comparison, #2c655e); }
+
+.core-performance__deltas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  padding-top: .8rem;
+  border-top: 1px solid #65686f;
+  font-size: .875rem;
+}
+
+.core-performance__deltas strong {
+  display: block;
+  margin-bottom: .15rem;
+  color: var(--core-comparison);
+  font-family: var(--mono);
+  font-size: clamp(1.25rem, 2.4vw, 2.45rem);
+  line-height: 1.2;
+}
+
+.core-performance--compact .core-performance__deltas strong { font-size: 1.35rem; }
+.core-performance__deltas small { display: block; margin-top: .15rem; font-size: .85rem; }
+
+.core-architecture,
+.core-attribution { margin: 2rem 0; }
+
+.core-schematic {
+  --schematic-ink: #33383c;
+  --schematic-cdb: #24645c;
+  --schematic-store: #964b35;
+  width: 100%;
+  max-width: 33rem;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--rule);
+  background: #fbfbfb;
+}
+
+.core-schematic__route,
+.core-schematic__broadcast,
+.core-schematic__store { fill: none; stroke-width: 1.3; }
+.core-schematic__route { stroke: var(--schematic-ink); marker-end: url(#core-arrow); }
+.core-schematic__rat { stroke-dasharray: 3 3; }
+.core-schematic__arrow { fill: var(--schematic-ink); }
+.core-schematic__broadcast { stroke: var(--schematic-cdb); stroke-dasharray: 5 3; marker-end: url(#core-cdb-arrow); }
+.core-schematic__cdb-arrow { fill: var(--schematic-cdb); }
+.core-schematic__store { stroke: var(--schematic-store); stroke-dasharray: 2 2; marker-end: url(#core-store-arrow); }
+.core-schematic__store-arrow { fill: var(--schematic-store); }
+
+.core-schematic__node rect { fill: #f0f1f1; stroke: #666d72; }
+.core-schematic__node .core-schematic__cdb { fill: #e3efec; stroke: var(--schematic-cdb); }
+.core-schematic__node text { fill: #171717; font: 700 18px var(--sans); }
+.core-schematic__node tspan { fill: #43484d; font-size: 16px; font-weight: 500; }
+.core-schematic__signal { fill: var(--schematic-ink); font: 500 13px var(--mono); }
+.core-schematic__signal--store { fill: var(--schematic-store); }
+
+.core-architecture figcaption {
+  max-width: 33rem;
+  margin: 1rem auto 0;
+  font-size: .9375rem;
+}
+
+.prose .core-schematic__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.15rem;
+  margin-bottom: .65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.core-schematic__key li {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.core-schematic__key span { flex: 0 0 1.4rem; border-top: 2px solid #33383c; }
+.core-schematic__key-cdb span { border-top: 2px dashed #24645c; }
+.core-schematic__key-store span { border-top: 2px dotted #964b35; }
+
+.core-attribution {
+  padding: clamp(.75rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--rule);
+}
+
+.core-attribution figcaption { margin-bottom: .8rem; font-weight: 700; }
+.core-attribution__bar { display: flex; height: 1.1rem; }
+.core-share--early { background: #2c655e; }
+.core-share--mul { background: #626b7a; }
+.core-share--fast { background: #a15d43; }
+.core-attribution__bar > span + span { box-shadow: inset 2px 0 var(--paper); }
+
+.core-attribution__key { margin: .9rem 0 0; }
+.core-attribution__key > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .2rem 0;
+  font-size: .9375rem;
+}
+
+.core-attribution__key dt { display: flex; align-items: baseline; gap: .55rem; }
+.core-attribution__key dt > span { flex: 0 0 .65rem; height: .65rem; }
+.core-attribution__key dd { margin: 0; font: 500 .875rem var(--mono); white-space: nowrap; }
+
+.prose .core-comparison {
+  display: table;
+  table-layout: fixed;
+  margin: 1.1rem 0;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+
+.core-comparison caption { margin-bottom: .5rem; color: var(--muted); text-align: left; }
+.core-comparison th:first-child { width: 46%; }
+.prose .core-comparison :is(th, td) { padding: .65rem clamp(.35rem, 1.4vw, .75rem); }
+.core-comparison thead { background: var(--paper-deep); overflow-wrap: anywhere; }
+.core-comparison small { display: block; margin-top: .2rem; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.core-comparison td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.core-comparison .core-bar { margin-top: .35rem; }
+
+@media (max-width: 900px) {
+  .project-hero--with-summary-figure .project-hero__heading { min-height: 0; padding-bottom: 2rem; }
+  .project-hero--with-summary-figure .project-hero__visual { grid-row: auto; }
+}
+
+@media (max-width: 420px) {
+  .core-comparison th:first-child { width: 42%; }
+}
